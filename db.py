@@ -124,7 +124,7 @@ def obtener_estudiantes(texto="", carrera_id=None, limite=5, desde=0):
                FROM estudiantes e
                INNER JOIN carreras c ON c.id = e.carrera_id"""
             + where
-            + " ORDER BY e.apellido, e.nombre, e.id LIMIT %s OFFSET %s",
+            + " ORDER BY  e.id LIMIT %s OFFSET %s",
             tuple(valores + [limite, desde]),
         )
         return cursor.fetchall()
