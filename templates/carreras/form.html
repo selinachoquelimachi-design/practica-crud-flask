@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+<h1 class="h3">{{ titulo }}</h1>
+<form method="post" class="card card-body">
+    <div class="mb-3">
+        <label class="form-label" for="nombre">Nombre</label>
+        <input class="form-control" id="nombre" name="nombre" maxlength="100" required value="{{ carrera.nombre or '' }}">
+    </div>
+    <div class="mb-3">
+        <label class="form-label" for="descripcion">Descripción</label>
+        <textarea class="form-control" id="descripcion" name="descripcion" maxlength="255">{{ carrera.descripcion or '' }}</textarea>
+    </div>
+    <div>
+        <button class="btn btn-primary">Guardar</button>
+        <a class="btn btn-secondary" href="{{ url_for('listar_carreras') }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}
